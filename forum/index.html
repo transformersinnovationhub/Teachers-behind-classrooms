@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>TBC Teachers Forum — Demo</title>
+  <link rel="stylesheet" href="forum.css">
+</head>
+<body>
+  <header class="o">
+        <div class="brand">
+          <div class="logo">TBC</div>
+          <div>
+            <div class="title">Teachers Beyond Classrooms</div>
+            <div class="subtitle">Empower teachers • Connect parents • Improve outcomes</div>
+          </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../digital/index.html">Digital classrooms</a></li>
+                <li><a href="../wallet/index.html">Wallet</a></li>
+                <li><a href="../marketplace1/marketplace.html">Marketplace</a></li>
+                <li><a href="#">Forum</a></li>
+            </ul>
+            <button><a href="">Support</a></button>
+        </nav>
+    </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">TBC</div>
+        <h3>Teachers Forum</h3>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Groups</div>
+        <div id="groupList" class="group-list"></div>
+        <div class="group-create">
+          <input id="newGroupName" placeholder="New group name..." />
+          <button id="createGroupBtn" class="btn">Create</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Direct Messages</div>
+        <div id="dmList" class="group-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="togglePresence" class="ghost">Go Offline</button>
+        <small>Demo • Local only</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="left">
+          <h2 id="currentGroupName">Select a group</h2>
+          <div id="groupMeta" class="meta">—</div>
+        </div>
+        <div class="right">
+          <input id="searchMessages" placeholder="Search messages, topics or authors..." />
+          <button id="openCreateThread" class="btn">New Thread</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <aside class="threads-pane">
+          <h4>Threads</h4>
+          <div id="threadList" class="thread-list"></div>
+        </aside>
+
+        <section class="chat-pane">
+          <div id="messages" class="messages"></div>
+
+          <div class="composer">
+            <div class="composer-row">
+              <select id="messageType">
+                <option value="message">Message</option>
+                <option value="announcement">Announcement</option>
+                <option value="resource">Resource</option>
+              </select>
+              <input id="msgInput" placeholder="Write a message or share a resource..." />
+              <input id="fileInput" type="file" style="display:none" />
+              <button id="attachBtn" class="ghost">📎</button>
+              <button id="sendBtn" class="primary">Send</button>
+            </div>
+            <div class="composer-controls">
+              <label><input id="anonymousToggle" type="checkbox"> Post anonymously</label>
+              <label><input id="pinToggle" type="checkbox"> Pin</label>
+            </div>
+          </div>
+        </section>
+
+        <aside class="members-pane">
+          <div class="members-header">
+            <h4>Members <span id="memberCount"></span></h4>
+            <button id="inviteBtn" class="ghost">Invite</button>
+          </div>
+          <div id="membersList" class="members-list"></div>
+
+          <div class="activity">
+            <h4>Activity</h4>
+            <div id="activityLog"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="threadModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Create Thread</h3>
+      <input id="threadTitle" placeholder="Thread title" />
+      <textarea id="threadBody" placeholder="Thread description"></textarea>
+      <div style="display:flex;gap:8px">
+        <button id="createThreadConfirm" class="primary">Create</button>
+        <button id="closeThreadModal" class="ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Edit Profile (Demo)</h3>
+      <input id="profileName" placeholder="Your name" />
+      <input id="profileRole" placeholder="Role / Subject" />
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="saveProfile" class="primary">Save</button>
+        <button id="closeProfile" class="ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="forum.js"></script>
+</body>
+</html>

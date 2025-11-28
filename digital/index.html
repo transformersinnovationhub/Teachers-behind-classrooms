@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Classrooms – TBC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="o">
+        <div class="brand">
+          <div class="logo">TBC</div>
+          <div>
+            <div class="title">Teachers Beyond Classrooms</div>
+            <div class="subtitle">Empower teachers • Connect parents • Improve outcomes</div>
+          </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#">Digital classrooms</a></li>
+                <li><a href="../wallet/index.html">Wallet</a></li>
+                <li><a href="../marketplace1/marketplace.html">Marketplace</a></li>
+                <li><a href="../forum/index.html">Forum</a></li>
+            </ul>
+            <button><a href="">Support</a></button>
+        </nav>
+    </header>
+<header class="topbar">
+    <h2>Digital Classrooms</h2>
+
+    <div class="top-actions">
+        <input id="searchInput" type="text" placeholder="Search classes…">
+        <button id="joinClassBtn" class="btn">Join Class</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <section class="left-panel">
+
+        <!-- LIVE CLASS -->
+        <div class="card live-class fade" id="liveClassCard">
+            <h3>Live Class</h3>
+            <div class="live-box" id="liveContent">
+                <p>No active live session</p>
+                <button id="startLiveBtn" class="btn primary">Start Live Class</button>
+            </div>
+        </div>
+
+        <!-- TODAY'S SCHEDULE -->
+        <div class="card schedule fade">
+            <h3>Today’s Schedule</h3>
+            <div id="scheduleList"></div>
+        </div>
+
+        <!-- COURSES -->
+        <div class="card courses fade">
+            <h3>Your Courses</h3>
+            <div class="courses-grid" id="courseGrid"></div>
+        </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+    <section class="right-panel">
+
+        <!-- ASSIGNMENTS -->
+        <div class="card assignments fade">
+            <h3>Assignments</h3>
+            <div id="assignmentList"></div>
+        </div>
+
+        <!-- UPCOMING EXAMS -->
+        <div class="card exams fade">
+            <h3>Upcoming Exams</h3>
+            <div id="examList"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="card calendar fade">
+            <h3>Activity Calendar</h3>
+            <canvas id="calendarHeatmap"></canvas>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- MODAL: COURSE DETAILS -->
+<div id="courseModal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+
+        <h4>Course Progress</h4>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+
+        <button class="btn close-btn" id="closeModal">Close</button>
+    </div>
+</div>
+
+<!-- MODAL: JOIN CLASS -->
+<div id="joinModal" class="modal hidden">
+    <div class="modal-box">
+        <h3>Join Class</h3>
+        <input type="text" placeholder="Enter class code">
+        <button class="btn primary">Join Now</button>
+        <button class="btn close-btn" id="closeJoin">Close</button>
+    </div>
+</div>
+
+<script src="test.js"></script>
+</body>
+</html>

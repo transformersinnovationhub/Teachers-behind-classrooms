@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Product</title>
+  <link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TBC Marketplace</div>
+    <div class="top-actions">
+      <a href="marketplace.html" class="ghost">Back to store</a>
+    </div>
+  </header>
+
+  <main class="container product-page">
+    <section class="product-main">
+      <div id="gallery" class="gallery"></div>
+      <div class="product-info">
+        <h1 id="pTitle"></h1>
+        <div class="meta">
+          <div id="pPrice" class="price"></div>
+          <div id="pRating" class="rating"></div>
+        </div>
+        <p id="pDesc"></p>
+
+        <div class="product-actions">
+          <button id="addCart" class="primary">Add to cart</button>
+          <button id="addWish" class="ghost">Add to wishlist</button>
+          <button id="downloadBtn" class="outline">Download sample</button>
+        </div>
+
+        <h4>Teacher</h4>
+        <div id="pTeacher" class="teacher-card"></div>
+
+        <h4>Curriculum</h4>
+        <div id="pCurriculum" class="accordion"></div>
+
+        <h4>Reviews</h4>
+        <div id="reviews"></div>
+
+        <div class="add-review">
+          <h4>Leave a review</h4>
+          <input id="revName" placeholder="Your name" />
+          <select id="revRating">
+            <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+          </select>
+          <textarea id="revText" placeholder="Write your review"></textarea>
+          <button id="submitReview" class="primary">Submit review</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="recommend-small">
+        <h4>Related</h4>
+        <div id="related"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/product-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>TBC Marketplace</title>
+  <link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body>
+  <header class="o">
+        <div class="brand">
+          <div class="logo">TBC</div>
+          <div>
+            <div class="title">Teachers Beyond Classrooms</div>
+            <div class="subtitle">Empower teachers • Connect parents • Improve outcomes</div>
+          </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../digital/index.html">Digital classrooms</a></li>
+                <li><a href="../wallet/index.html">Wallet</a></li>
+                <li><a href="#">Marketplace</a></li>
+                <li><a href="../forum/index.html">Forum</a></li>
+            </ul>
+            <button><a href="">Support</a></button>
+        </nav>
+    </header>
+  <header class="topbar">
+    <div class="brand">TBC Marketplace</div>
+    <div class="search-area">
+      <input id="searchInput" placeholder="Search materials, subjects, teachers..." />
+      <select id="categorySelect"></select>
+      <select id="sortSelect">
+        <option value="relevance">Sort: Relevance</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="rating">Rating</option>
+      </select>
+    </div>
+    <div class="top-actions">
+      <button id="wishlistBtn" class="ghost">Wishlist (<span id="wishCount">0</span>)</button>
+      <button id="cartBtn" class="primary">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <h4>Categories</h4>
+      <div id="catList" class="cat-list"></div>
+      <h4 style="margin-top:18px">Filters</h4>
+      <label>Price range</label>
+      <div class="price-range">
+        <input id="priceMin" type="number" placeholder="Min" />
+        <input id="priceMax" type="number" placeholder="Max" />
+        <button id="priceFilter" class="ghost">Apply</button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="controls top-controls">
+        <div id="resultsInfo"></div>
+        <div class="page-controls">
+          <label>Per page</label>
+          <select id="pageSize">
+            <option value="6">6</option>
+            <option value="9" selected>9</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid"></div>
+
+      <div class="pagination" id="pagination"></div>
+
+      <h3>Recommended for you</h3>
+      <div id="recommended" class="recommended grid-small"></div>
+    </section>
+  </main>
+
+  <!-- Quick View Modal -->
+  <div id="quickModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" id="qclose">✕</button>
+      <div id="quickContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart Panel -->
+  <div id="cartPanel" class="panel hidden">
+    <h3>Your cart</h3>
+    <div id="cartItems"></div>
+    <div class="cart-actions">
+      <div>Total: <span id="cartTotal">₦0</span></div>
+      <div>
+        <button id="checkoutBtn" class="primary">Checkout</button>
+        <button id="closeCart" class="ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Panel -->
+  <div id="wishPanel" class="panel hidden">
+    <h3>Wishlist</h3>
+    <div id="wishItems"></div>
+    <button id="closeWish" class="ghost">Close</button>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/marketplace.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TBC Wallet — Premium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="o">
+        <div class="brand">
+          <div class="logo">TBC</div>
+          <div>
+            <div class="title">Teachers Beyond Classrooms</div>
+            <div class="subtitle">Empower teachers • Connect parents • Improve outcomes</div>
+          </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../digital/index.html">Digital classrooms</a></li>
+                <li><a href="#">Wallet</a></li>
+                <li><a href="../marketplace1/marketplace.html">Marketplace</a></li>
+                <li><a href="../forum/index.html">Forum</a></li>
+            </ul>
+            <button><a href="">Support</a></button>
+        </nav>
+    </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">TBC</div>
+        <div class="brand-text">
+          <h3>Teachers Beyond Classrooms</h3>
+          <small>Wallet</small>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a class="active" href="#">Overview</a>
+        <a href="#transactions">Transactions</a>
+        <a href="#cards">Cards</a>
+        <a href="#beneficiaries">Beneficiaries</a>
+        <a href="#settings">Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="darkToggle" class="ghost">Toggle Dark</button>
+        <small>v1.0 • demo</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <input id="txSearch" placeholder="Search transactions, refs or amounts…" />
+        </div>
+        <div class="top-actions">
+          <button id="btnTransfer" class="ghost">Transfer</button>
+          <button id="btnAdd" class="primary">Add Funds</button>
+        </div>
+      </header>
+
+      <section class="overview">
+        <div class="left-col">
+          <div class="wallet-card">
+            <div class="card-top">
+              <div class="chip"></div>
+              <div class="card-issuer">TBC WALLET</div>
+            </div>
+            <div class="card-balance">
+              <div class="label">Available balance</div>
+              <div id="balance" class="balance">₦0</div>
+            </div>
+            <div class="card-bottom">
+              <div class="card-number">**** **** **** 0421</div>
+              <div class="expiry">VALID THRU 09/26</div>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="stat">
+              <div class="stat-label">This month inflow</div>
+              <div id="inflow" class="stat-value">₦0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">This month outflow</div>
+              <div id="outflow" class="stat-value">₦0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Scheduled</div>
+              <div id="scheduledCount" class="stat-value">0</div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-header"><h4>Spending (monthly)</h4></div>
+            <canvas id="spendChart" width="720" height="220"></canvas>
+          </div>
+
+        </div>
+
+        <div class="right-col">
+          <div class="actions-panel">
+            <button id="openAdd" class="action primary">+ Add Funds</button>
+            <button id="openWithdraw" class="action outline">Withdraw</button>
+            <button id="openSchedule" class="action ghost">Schedule Payment</button>
+          </div>
+
+          <div class="transactions-panel" id="transactions">
+            <div class="tx-header">
+              <h3>Recent transactions</h3>
+              <div class="tx-controls">
+                <select id="txFilter">
+                  <option value="all">All</option>
+                  <option value="credit">Inflow</option>
+                  <option value="debit">Outflow</option>
+                </select>
+                <select id="categoryFilter">
+                  <option value="all">All categories</option>
+                  <option value="classes">Classes</option>
+                  <option value="donation">Donations</option>
+                  <option value="purchase">Purchases</option>
+                  <option value="withdrawal">Withdrawals</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="txList" class="tx-list">
+              <!-- transactions injected here -->
+            </div>
+            <div class="tx-footer">
+              <button id="loadMore" class="ghost">Load more</button>
+            </div>
+          </div>
+
+          <div class="beneficiaries" id="beneficiaries">
+            <h4>Beneficiaries</h4>
+            <div id="benefList">
+              <!-- beneficiaries -->
+            </div>
+            <button id="addBenef" class="ghost">Add beneficiary</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">© 2025 TBC — Wallet demo</footer>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modalOverlay" class="modal-overlay hidden"></div>
+
+  <div id="modalAdd" class="modal hidden">
+    <div class="modal-body">
+      <h3>Add Funds</h3>
+      <label>Amount (₦)</label>
+      <input id="addAmt" type="number" placeholder="1000" />
+      <label>Use card</label>
+      <select id="cardSelect">
+        <option value="card-1">VISA • **** 0421</option>
+        <option value="card-2">MASTER • **** 5512</option>
+      </select>
+      <button id="confirmAdd" class="primary full">Confirm Add</button>
+      <button class="closeModal ghost full">Close</button>
+    </div>
+  </div>
+
+  <div id="modalWithdraw" class="modal hidden">
+    <div class="modal-body">
+      <h3>Withdraw</h3>
+      <label>Amount (₦)</label>
+      <input id="withAmt" type="number" placeholder="500" />
+      <label>Select Bank</label>
+      <select id="bankSelect">
+        <option value="gtbank">GTBank</option>
+        <option value="zenith">Zenith</option>
+        <option value="access">Access</option>
+      </select>
+      <button id="confirmWith" class="primary full">Confirm Withdraw</button>
+      <button class="closeModal ghost full">Close</button>
+    </div>
+  </div>
+
+  <div id="modalTransfer" class="modal hidden">
+    <div class="modal-body">
+      <h3>Transfer to user</h3>
+      <label>Recipient (TBC username)</label>
+      <input id="transferUser" placeholder="username" />
+      <label>Amount (₦)</label>
+      <input id="transferAmt" type="number" placeholder="1000" />
+      <button id="confirmTransfer" class="primary full">Send</button>
+      <button class="closeModal ghost full">Close</button>
+    </div>
+  </div>
+
+  <div id="modalSchedule" class="modal hidden">
+    <div class="modal-body">
+      <h3>Schedule Payment</h3>
+      <label>Amount (₦)</label>
+      <input id="schedAmt" type="number" />
+      <label>Payee</label>
+      <input id="schedPayee" />
+      <label>Schedule date</label>
+      <input id="schedDate" type="date" />
+      <button id="confirmSched" class="primary full">Schedule</button>
+      <button class="closeModal ghost full">Close</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="test.js"></script>
+</body>
+</html>
